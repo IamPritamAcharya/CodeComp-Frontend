@@ -20,7 +20,11 @@ class JoinRoomPage extends StatelessWidget {
       body: BlocConsumer<RoomBloc, RoomState>(
         listener: (context, state) {
           if (state is RoomSuccess) {
-            context.go('/contest/${roomIdController.text}');
+            final roomId = int.tryParse(roomIdController.text.trim());
+
+            if (roomId != null) {
+              context.go('/contest/$roomId');
+            }
           } else if (state is RoomError) {
             ScaffoldMessenger.of(
               context,
@@ -45,10 +49,28 @@ class JoinRoomPage extends StatelessWidget {
                   onPressed: state is RoomLoading
                       ? null
                       : () {
+                          final text = roomIdController.text.trim();
+
+                          if (text.isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text("Enter Room ID")),
+                            );
+                            return;
+                          }
+
+                          final roomId = int.tryParse(text);
+
+                          if (roomId == null) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text("Invalid Room ID")),
+                            );
+                            return;
+                          }
+
                           context.read<RoomBloc>().add(
                             JoinRoomEvent(
-                              int.parse(roomIdController.text),
-                              passwordController.text,
+                              roomId,
+                              passwordController.text.trim(),
                             ),
                           );
                         },

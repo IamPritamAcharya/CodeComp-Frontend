@@ -15,3 +15,9 @@ class RoomError extends RoomState {
 
   RoomError(this.message);
 }
+
+class RoomStarted extends RoomState {
+  final int roomId;
+
+  RoomStarted(this.roomId);
+}

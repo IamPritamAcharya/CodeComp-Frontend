@@ -10,6 +10,7 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
   RoomBloc(this.service) : super(RoomInitial()) {
     on<CreateRoomEvent>(_createRoom);
     on<JoinRoomEvent>(_joinRoom);
+    on<StartRoomEvent>(_startRoom); 
   }
 
   Future<void> _createRoom(
@@ -37,6 +38,18 @@ class RoomBloc extends Bloc<RoomEvent, RoomState> {
       } else {
         emit(RoomError(message));
       }
+    } catch (e) {
+      emit(RoomError(e.toString()));
+    }
+  }
+
+  Future<void> _startRoom(
+      StartRoomEvent event, Emitter<RoomState> emit) async {
+    emit(RoomLoading());
+
+    try {
+      await service.startRoom(event.roomId);
+      emit(RoomStarted(event.roomId));
     } catch (e) {
       emit(RoomError(e.toString()));
     }

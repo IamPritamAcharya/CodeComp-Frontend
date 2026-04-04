@@ -5,32 +5,41 @@ import 'package:go_router/go_router.dart';
 import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
 
-class OAuthSuccessPage extends StatelessWidget {
+class OAuthSuccessPage extends StatefulWidget {
   const OAuthSuccessPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  State<OAuthSuccessPage> createState() => _OAuthSuccessPageState();
+}
+
+class _OAuthSuccessPageState extends State<OAuthSuccessPage> {
+  @override
+  void initState() {
+    super.initState();
+
     final uri = Uri.base;
 
     final token = uri.queryParameters['token'];
     final userId = int.parse(uri.queryParameters['userId'] ?? "0");
     final email = uri.queryParameters['email'] ?? "";
 
+    print("OAuth hit: $token");
+
     if (token != null) {
       context.read<AuthBloc>().add(
             LoggedIn(token, userId, email),
           );
     }
+    Future.delayed(const Duration(milliseconds: 300), () {
+      print("Navigating to home");
+      context.go('/home');
+    });
+  }
 
-    return Scaffold(
-      body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            context.go('/home');
-          },
-          child: const Text("Continue"),
-        ),
-      ),
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(child: CircularProgressIndicator()),
     );
   }
 }

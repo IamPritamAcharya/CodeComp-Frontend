@@ -8,8 +8,9 @@ class ContestLoading extends ContestState {}
 
 class ContestLoaded extends ContestState {
   final RoomStateModel state;
+  final List<dynamic> problems;
 
-  ContestLoaded(this.state);
+  ContestLoaded(this.state, this.problems);
 }
 
 class ContestError extends ContestState {
@@ -17,3 +18,4 @@ class ContestError extends ContestState {
 
   ContestError(this.message);
 }
+

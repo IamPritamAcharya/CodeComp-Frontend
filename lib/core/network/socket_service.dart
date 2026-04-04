@@ -1,19 +1,25 @@
+import 'package:flutter/foundation.dart';
 import 'package:stomp_dart_client/stomp_dart_client.dart';
 
 class SocketService {
   StompClient? _client;
 
-  void connect({
-    required Function(StompFrame frame) onMessage,
-  }) {
+  void connect({required Function() onConnected}) {
     _client = StompClient(
-      config: StompConfig.sockJS(
-        url: 'http://localhost:8081/ws',
+      config: StompConfig(
+        url: 'ws://localhost:8081/ws/websocket',
+
         onConnect: (frame) {
-          print("Connected to WebSocket");
+          debugPrint("STOMP Connected");
+          onConnected();
         },
+
+        onWebSocketError: (error) {
+          debugPrint("WebSocket Error: $error");
+        },
+
         onStompError: (frame) {
-          print("STOMP error: ${frame.body}");
+          debugPrint("STOMP Error: ${frame.body}");
         },
       ),
     );
@@ -22,10 +28,7 @@ class SocketService {
   }
 
   void subscribeToRoom(int roomId, Function(StompFrame) onMessage) {
-    _client?.subscribe(
-      destination: '/topic/room/$roomId',
-      callback: onMessage,
-    );
+    _client?.subscribe(destination: '/topic/room/$roomId', callback: onMessage);
   }
 
   void disconnect() {

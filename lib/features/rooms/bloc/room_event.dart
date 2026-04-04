@@ -12,3 +12,9 @@ class JoinRoomEvent extends RoomEvent {
 
   JoinRoomEvent(this.roomId, this.password);
 }
+
+class StartRoomEvent extends RoomEvent {
+  final int roomId;
+
+  StartRoomEvent(this.roomId);
+}

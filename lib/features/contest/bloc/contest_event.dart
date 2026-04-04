@@ -11,3 +11,9 @@ class RoomStateUpdatedEvent extends ContestEvent {
 
   RoomStateUpdatedEvent(this.json);
 }
+
+class LoadContestEvent extends ContestEvent {
+  final int roomId;
+
+  LoadContestEvent(this.roomId);
+}

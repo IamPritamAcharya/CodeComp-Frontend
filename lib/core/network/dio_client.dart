@@ -32,7 +32,7 @@ class DioClient {
           return handler.next(options);
         },
         onError: (e, handler) {
-          // You can handle global errors here later
+       
           return handler.next(e);
         },
       ),

@@ -11,9 +11,7 @@ class RoomService {
   Future<Map<String, dynamic>> createRoom(String? password) async {
     final response = await dio.post(
       ApiEndpoints.createRoom,
-      queryParameters: {
-        if (password != null) "password": password,
-      },
+      queryParameters: {if (password != null) "password": password},
     );
 
     return response.data;
@@ -22,10 +20,7 @@ class RoomService {
   Future<String> joinRoom(int roomId, String password) async {
     final response = await dio.post(
       ApiEndpoints.joinRoom,
-      queryParameters: {
-        "roomId": roomId,
-        "password": password,
-      },
+      queryParameters: {"roomId": roomId, "password": password},
     );
 
     return response.data.toString();
@@ -34,9 +29,7 @@ class RoomService {
   Future<String> startContest(int roomId) async {
     final response = await dio.post(
       ApiEndpoints.startContest,
-      queryParameters: {
-        "roomId": roomId,
-      },
+      queryParameters: {"roomId": roomId},
     );
 
     return response.data.toString();
@@ -45,9 +38,7 @@ class RoomService {
   Future<List<dynamic>> getLeaderboard(int roomId) async {
     final response = await dio.get(
       ApiEndpoints.leaderboard,
-      queryParameters: {
-        "roomId": roomId,
-      },
+      queryParameters: {"roomId": roomId},
     );
 
     return response.data;
@@ -61,5 +52,27 @@ class RoomService {
   Future<Map<String, dynamic>> getProfile() async {
     final response = await dio.get(ApiEndpoints.profile);
     return response.data;
+  }
+
+  Future<Map<String, dynamic>> getRoomState(int roomId) async {
+    final response = await dio.get(
+      ApiEndpoints.roomState,
+      queryParameters: {"roomId": roomId},
+    );
+
+    return response.data;
+  }
+
+  Future<List<dynamic>> getRoomProblems(int roomId) async {
+    final response = await dio.get(
+      ApiEndpoints.problems,
+      queryParameters: {"roomId": roomId},
+    );
+
+    return response.data;
+  }
+
+  Future<void> startRoom(int roomId) async {
+    await dio.post('/rooms/start', queryParameters: {"roomId": roomId});
   }
 }
