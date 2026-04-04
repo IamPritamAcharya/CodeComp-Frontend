@@ -1,5 +1,7 @@
 abstract class SubmissionEvent {}
 
+class ResetSubmissionEvent extends SubmissionEvent {}
+
 class SubmitCodeEvent extends SubmissionEvent {
   final int roomId;
   final int problemId;

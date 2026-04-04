@@ -10,6 +10,7 @@ import '../../features/rooms/pages/create_room_page.dart';
 import '../../features/rooms/pages/home_page.dart';
 import '../../features/rooms/pages/join_room_page.dart';
 import '../../features/contest/pages/contest_page.dart';
+import '../../features/contest/pages/result_page.dart';
 import '../../features/rooms/pages/waiting_room_page.dart';
 
 class GoRouterRefreshStream extends ChangeNotifier {
@@ -62,19 +63,21 @@ class AppRouter {
 
         GoRoute(
           path: '/create-room',
-          builder: (context, state) => CreateRoomPage(),
+          builder: (context, state) => const CreateRoomPage(),
         ),
 
         GoRoute(
           path: '/join-room',
-          builder: (context, state) => JoinRoomPage(),
+          builder: (context, state) => const JoinRoomPage(),
         ),
 
         GoRoute(
           path: '/contest/:roomId',
           builder: (context, state) {
             final roomId = int.parse(state.pathParameters['roomId']!);
-            return ContestPage(roomId: roomId);
+            final extra = state.extra as Map<String, dynamic>?;
+            final isHost = extra?['isHost'] as bool? ?? false;
+            return ContestPage(roomId: roomId, isHost: isHost);
           },
         ),
 
@@ -85,14 +88,27 @@ class AppRouter {
 
             if (extra == null || extra is! Map<String, dynamic>) {
               return const Scaffold(
-                body: Center(child: Text("Invalid room data")),
+                body: Center(child: Text('Invalid room data')),
               );
             }
 
             return WaitingRoomPage(
-              roomId: extra['roomId'],
-              password: extra['password'],
-              isHost: extra['isHost'],
+              roomId: extra['roomId'] as int,
+              password: extra['password'] as String,
+              isHost: extra['isHost'] as bool,
+            );
+          },
+        ),
+
+        GoRoute(
+          path: '/result',
+          builder: (context, state) {
+            final extra = state.extra as Map<String, dynamic>;
+            return ResultPage(
+              roomId: extra['roomId'] as int,
+              winnerUserId: extra['winnerUserId'] as int?,
+              result: extra['result'] as String,
+              currentUserId: extra['currentUserId'] as int,
             );
           },
         ),

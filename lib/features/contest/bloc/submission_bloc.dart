@@ -9,7 +9,12 @@ class SubmissionBloc
   final SubmissionService service;
 
   SubmissionBloc(this.service) : super(SubmissionInitial()) {
+    on<ResetSubmissionEvent>(_reset);
     on<SubmitCodeEvent>(_submit);
+  }
+
+  void _reset(ResetSubmissionEvent event, Emitter<SubmissionState> emit) {
+    emit(SubmissionInitial());
   }
 
   Future<void> _submit(

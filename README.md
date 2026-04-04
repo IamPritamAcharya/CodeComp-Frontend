@@ -11,26 +11,16 @@
 
 ---
 
-A modern Flutter web application for real-time 1v1 competitive coding, designed to work seamlessly with the CodeComp backend.
+![Home Screenshot](github/1.png)
 
-The frontend handles authentication, room lifecycle UI, real-time contest updates, and code submission, providing a smooth, responsive experience powered by WebSockets and reactive state management.
 
 ---
 
 ## Overview
 
-CodeComp frontend is built using Flutter Web with a feature-based architecture and BLoC state management.
+A modern Flutter web application for real-time 1v1 competitive coding, designed to work seamlessly with the CodeComp backend.
 
-It connects to a distributed backend system and provides:
-
-* Google OAuth login flow
-* Room creation and joining
-* Waiting room synchronization
-* Real-time contest updates via WebSockets
-* Code submission and result tracking
-* Live leaderboard visualization
-
-The app is designed to be reactive, scalable, and modular, ensuring clean separation of concerns and maintainability.
+The frontend handles authentication, room lifecycle UI, real-time contest updates, and code submission, providing a smooth and responsive experience powered by WebSockets and reactive state management.
 
 ---
 
@@ -49,7 +39,7 @@ The app is designed to be reactive, scalable, and modular, ensuring clean separa
 * Create private rooms with optional passwords
 * Join rooms using Room ID + password
 * Host-controlled contest start
-* Waiting room UI with shareable credentials
+* Waiting room synchronization with real-time participant updates
 
 ---
 
@@ -57,7 +47,7 @@ The app is designed to be reactive, scalable, and modular, ensuring clean separa
 
 * Problem list with dynamic selection
 * Integrated code editor
-* Submission handling
+* Submission handling with status tracking
 * Contest timer
 * Live leaderboard updates
 
@@ -76,7 +66,7 @@ The app is designed to be reactive, scalable, and modular, ensuring clean separa
 
 ### High-Level Flow
 
-```text
+```
 Flutter Web App → REST API (Spring Boot Backend) + WebSocket (STOMP)
 ```
 
@@ -84,7 +74,7 @@ Flutter Web App → REST API (Spring Boot Backend) + WebSocket (STOMP)
 
 ### Frontend Architecture
 
-```text
+```
 +------------------------------------------------------+
 |                  Flutter Application                 |
 |                                                      |
@@ -176,11 +166,9 @@ This ensures:
 
 ## Core Flows
 
----
-
 ### Authentication Flow
 
-```text
+```
 User → Google OAuth → Backend → Redirect with token →
 Frontend parses URL → Token stored → AuthBloc updated →
 User redirected to Home
@@ -190,7 +178,7 @@ User redirected to Home
 
 ### Room Creation Flow
 
-```text
+```
 User → Create Room →
 Backend returns roomId + password →
 Frontend navigates to Waiting Room →
@@ -201,7 +189,7 @@ Host shares credentials
 
 ### Join Room Flow
 
-```text
+```
 User → Enter roomId + password →
 Backend validates →
 User joins room →
@@ -212,7 +200,7 @@ Redirect to Contest / Waiting
 
 ### Contest Flow
 
-```text
+```
 Contest starts →
 Frontend loads:
   - Room state
@@ -227,11 +215,11 @@ Live updates begin
 
 ### Submission Flow
 
-```text
+```
 User writes code →
 Submit →
 Frontend sends API request →
-Backend queues submission →
+Backend processes submission →
 Status updates via WebSocket →
 UI reflects verdict
 ```
@@ -263,9 +251,7 @@ UI reflects verdict
 
 ## Environment Configuration
 
-Example:
-
-```text
+```
 BASE_URL=http://localhost:8081
 WS_URL=ws://localhost:8081/ws/websocket
 ```
@@ -277,13 +263,13 @@ WS_URL=ws://localhost:8081/ws/websocket
 ### Prerequisites
 
 * Flutter SDK (3.x)
-* Chrome (for web)
+* Chrome
 
 ---
 
 ### Run Locally
 
-```bash
+```
 flutter pub get
 flutter run -d chrome
 ```
@@ -295,7 +281,7 @@ flutter run -d chrome
 The frontend is tightly integrated with the CodeComp backend system:
 
 * REST APIs for CRUD operations
-* WebSocket for real-time contest state
+* WebSocket for real-time contest state and submission updates
 * JWT for authenticated requests
 
 ---
@@ -303,20 +289,10 @@ The frontend is tightly integrated with the CodeComp backend system:
 ## Current Status
 
 * Authentication flow complete
-* Room lifecycle implemented
-* Contest UI functional
-* WebSocket integration (not stable yet)
-* Submission pipeline (in work)
-
----
-
-## Future Improvements
-
-* Monaco-based advanced code editor
-* Syntax highlighting and themes
-* Contest history UI
-* Multi-language support
-* Performance optimizations for large contests
+* Room lifecycle fully implemented
+* Waiting room and contest synchronization working in real-time
+* WebSocket integration stable for contest updates and leaderboard
+* Submission pipeline implemented with live verdict updates
 
 ---
 

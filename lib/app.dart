@@ -5,6 +5,7 @@ import 'core/router/app_router.dart';
 import 'core/storage/token_storage.dart';
 import 'core/network/dio_client.dart';
 import 'core/network/socket_service.dart';
+import 'core/theme/app_theme.dart';
 
 import 'features/auth/bloc/auth_bloc.dart';
 
@@ -60,9 +61,11 @@ class MyApp extends StatelessWidget {
         child: Builder(
           builder: (context) {
             final authBloc = context.read<AuthBloc>();
-          
+
             return MaterialApp.router(
+              title: 'CodeComp',
               debugShowCheckedModeBanner: false,
+              theme: AppTheme.dark,
               routerConfig: AppRouter.createRouter(authBloc),
             );
           },
