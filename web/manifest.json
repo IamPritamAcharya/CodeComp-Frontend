@@ -1,13 +1,16 @@
 {
-    "name": "codecomp",
-    "short_name": "codecomp",
-    "start_url": ".",
+    "name": "CodeComp",
+    "short_name": "CodeComp",
+    "start_url": "/",
+    "scope": "/",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "CodeComp - Competitive programming tracker, contests, and coding insights.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
+    "lang": "en",
+    "categories": ["education", "developer", "productivity"],
     "icons": [
         {
             "src": "icons/Icon-192.png",
